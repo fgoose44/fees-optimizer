@@ -152,5 +152,15 @@ Normaler debounce-Pfad (scheduleAutoSave) ist nicht betroffen, da der Timer nach
 Fix: Modell-ID immer per Env-Variable + Fallback: `process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5"`.
 Deprecation-Daten für eingesetzte Modelle im Blick behalten (Anthropic-Changelog).
 
+## Modellwechsel ändert Antwortstruktur — immer end-to-end testen
+Content-Blöcke immer per `.find(b => b.type === "text")` suchen, nie per Index `[0]` annehmen.
+Nach jedem Modellwechsel einen echten Bericht end-to-end testen, bevor Clara damit arbeitet.
+
+## Bei Modellwechsel Migrations-/What's-new-Seite lesen
+Sonnet 5.5 hatte 5 Breaking Changes, zwei davon betreffen diese App direkt:
+1. Thinking ist standardmäßig aktiviert — `thinking: disabled` liefert 400, niedrigste Stufe ist `between_tools`.
+2. Erzwungener Tool-Use (`tool_choice: { type: "tool" | "any" }`) liefert 400 — Structured Outputs statt erzwungenem Tool-Use verwenden.
+Vor Nutzung eines neuen Modells immer Anthropic-Changelog + Migrations-Guide lesen.
+
 ## MCP-Setup: Stitch + Claude Desktop
 MCP-Server in `~/Library/Application Support/Claude/claude_desktop_config.json` unter `mcpServers` eintragen (`command`, `args`, ggf. `env`). npx-basierte MCPs brauchen Node.js im PATH — bei nvm: sicherstellen dass `~/.zshrc` den nvm-Pfad setzt und Claude Desktop nach Shell-Login startet. Stitch MCP: Design-System vor Screen-Generierung anlegen (`create_design_system`), damit Farben mit `tailwind.config.ts` übereinstimmen.

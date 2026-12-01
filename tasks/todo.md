@@ -76,6 +76,11 @@ Phase 8 umfasste (4 Punkte):
 
 ## Offen — Backlog
 
+- [ ] **generate-assessment robust machen (Prio hoch, vor nächstem Feature):**
+  - ACHTUNG: claude-sonnet-5-5 lehnt erzwungenen Tool-Use (tool_choice type tool/any) mit 400 ab. Stattdessen Structured Outputs nutzen. Exakte Syntax per Context7 in der aktuellen Anthropic-Doku prüfen, nicht aus dem Gedächtnis.
+  - Thinking ist bei Sonnet 5.5 standardmäßig an. `thinking: disabled` liefert 400, niedrigste Stufe ist `between_tools`. Vor jeder Änderung Vergleich an 5 Referenzfällen: Effort high vs. medium vs. between_tools, gemessen an Wartezeit und Qualität (Claras Urteil).
+  - Klären: Zählen Thinking-Tokens auf max_tokens?
+
 - [ ] Stammdaten editierbar für gespeicherte Untersuchungen (aktuell nur read-only)
 - [ ] Passwort-Änderung für User (/account Seite erweitern)
 - [ ] IDDSI-CHECK-Constraint nachholen (Reminder ~3 Tage nach 2026-05-07, also ca. 2026-05-10 — jetzt überfällig, bald prüfen):
