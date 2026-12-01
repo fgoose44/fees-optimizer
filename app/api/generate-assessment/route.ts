@@ -45,9 +45,12 @@ export async function POST(req: NextRequest) {
   try {
     const message = await anthropic.messages.create({
       model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
-      max_tokens: 2048,
+      max_tokens: 4096,
       messages: [{ role: "user", content: prompt }],
     });
+    if (message.stop_reason !== "end_turn") {
+      console.warn("Anthropic stop_reason:", message.stop_reason);
+    }
     raw = (message.content[0] as { type: string; text: string }).text;
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string; error?: { type?: string } };
