@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
   let raw: string;
   try {
     const message = await anthropic.messages.create({
-      model: "claude-sonnet-4-5",
+      model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
       max_tokens: 2048,
       messages: [{ role: "user", content: prompt }],
     });

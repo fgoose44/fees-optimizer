@@ -147,5 +147,10 @@ noch den alten `saveFn` mit altem State → falscher/veralteter Inhalt wird gesp
 Gilt nur für den Fall: `setState` + sofortiges `saveNow()` in derselben async Funktion.
 Normaler debounce-Pfad (scheduleAutoSave) ist nicht betroffen, da der Timer nach Re-Render feuert.
 
+## Modell-IDs nie hardcoden — Deprecation-Risiko (01.12.2026)
+`claude-sonnet-4-5` wurde am 30.11.2026 abgeschaltet (API 404). Hardcodierte Modell-IDs brechen die KI-Generierung ohne rechtzeitigen Hinweis.
+Fix: Modell-ID immer per Env-Variable + Fallback: `process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5"`.
+Deprecation-Daten für eingesetzte Modelle im Blick behalten (Anthropic-Changelog).
+
 ## MCP-Setup: Stitch + Claude Desktop
 MCP-Server in `~/Library/Application Support/Claude/claude_desktop_config.json` unter `mcpServers` eintragen (`command`, `args`, ggf. `env`). npx-basierte MCPs brauchen Node.js im PATH — bei nvm: sicherstellen dass `~/.zshrc` den nvm-Pfad setzt und Claude Desktop nach Shell-Login startet. Stitch MCP: Design-System vor Screen-Generierung anlegen (`create_design_system`), damit Farben mit `tailwind.config.ts` übereinstimmen.
