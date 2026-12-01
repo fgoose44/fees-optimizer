@@ -51,7 +51,16 @@ export async function POST(req: NextRequest) {
     if (message.stop_reason !== "end_turn") {
       console.warn("Anthropic stop_reason:", message.stop_reason);
     }
-    raw = (message.content[0] as { type: string; text: string }).text;
+    console.log("content types:", message.content.map((b) => b.type));
+    const textBlock = message.content.find((b) => b.type === "text") as { type: "text"; text: string } | undefined;
+    if (!textBlock) {
+      console.error("Kein Text-Block in Antwort. content types:", message.content.map((b) => b.type));
+      return NextResponse.json(
+        { error: "KI-Generierung fehlgeschlagen. Bitte erneut versuchen.", detail: "no_text_block" },
+        { status: 500 }
+      );
+    }
+    raw = textBlock.text;
   } catch (err: unknown) {
     const e = err as { status?: number; message?: string; error?: { type?: string } };
     console.error("Anthropic API error:", e.status, e.message, e.error);
